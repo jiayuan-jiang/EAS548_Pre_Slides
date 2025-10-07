@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California Wildfire Risk Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css">
+
+    <link rel="stylesheet" href="./lib/modal-button.css">
+    <script src="./lib/modal-button.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .reveal h1 {
+            font-size: 2.5em;
+            color: #3182BD;
+        }
+
+        .reveal h2 {
+            font-size: 2em;
+            color: #2c3e50;
+        }
+
+        .reveal h3 {
+            font-size: 1.5em;
+            color: #3182BD;
+        }
+
+        /* 让幻灯片内容占满整个屏幕，但保持居中对齐 */
+        .reveal .slides section {
+            width: 100% !important;
+            height: 100% !important;
+            padding: 60px 80px !important;
+            box-sizing: border-box;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+        }
+
+        /* 地图页面完全占满，无padding */
+        .reveal .slides section[data-background-iframe] {
+            padding: 0 !important;
+        }
+
+        /* 内容卡片样式 - 蓝色系 */
+        .content-card {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(49, 130, 189, 0.15);
+            max-width: 1000px;
+            width: 100%;
+            border-top: 5px solid #3182BD;
+        }
+
+        .content-card-blue {
+            background: linear-gradient(135deg, #e3f2fd 0%, #c2dffb 100%);
+            border-top: 7px solid #42a5f5;
+        }
+
+        .content-card-gradient {
+            background: linear-gradient(135deg, #0b4f97 0%, #b4cedd 100%);
+            color: white;
+        }
+
+        .content-card-gradient h2,
+        .content-card-gradient h3 {
+            color: white;
+        }
+
+        .highlight {
+            color: #3182BD;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #5a6c7d;
+            font-size: 0.8em;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3182BD;
+            margin: 20px 0;
+        }
+
+        .two-column {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .two-column > div {
+            flex: 1;
+            text-align: left;
+        }
+
+        .key-finding {
+            background: linear-gradient(135deg, #3182BD 0%, #42a5f5 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(49, 130, 189, 0.3);
+        }
+
+        iframe {
+            border: 3px solid #ddd;
+            border-radius: 10px;
+        }
+
+        /* 让表格和列表内容也居中但保持可读性 */
+        .reveal table {
+            margin: 20px auto;
+        }
+
+        .reveal ul {
+            display: inline-block;
+            text-align: left;
+        }
+
+        /* 标题卡片 */
+        .title-card {
+            background: linear-gradient(135deg, #3182BD 0%, #42a5f5 100%);
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .title-card h1,
+        .title-card h3,
+        .title-card p {
+            color: white;
+        }
+
+        .popup-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            font-size: 20px;
+            padding: 20px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<div class="reveal">
+    <div class="slides">
+
+        <!-- Slide 1: Title -->
+        <section>
+            <button class="popup-button" id="myButton">View Prototype</button>
+            <h1 style="color: #e41a1b">High Income, High Risk</h1>
+            <h3>California's Wildfire Paradox</h3>
+            <p class="subtitle">Understanding the counterintuitive relationship between wealth and environmental
+                hazards</p>
+            <p style="margin-top: 50px; font-size: 0.8em; color: #666;">Jiayuan Jiang</p>
+        </section>
+
+        <!-- Slide 2: Introduction -->
+        <section>
+            <div class="content-card">
+                <h2>The Paradox</h2>
+                <div class="two-column" style="margin-top: 30px;">
+                    <div>
+                        <p style="font-size: 1.1em; line-height: 1.6;">
+                            Unlike most environmental hazards, wildfire risk in California shows a <span
+                                class="highlight">reverse pattern</span>:
+                        </p>
+                        <ul style="margin-top: 30px; font-size: 1em;">
+                            <li>Higher-income households live in higher-risk areas</li>
+                            <li>Wealthier residents seek scenic, remote locations</li>
+                            <li>Fire risk becomes an "amenity hazard"</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="stat-box">
+                            <h3 style="margin: 0; color: #3182BD;">48.6%</h3>
+                            <p style="margin: 10px 0 0 0;">of highest-income households have <strong>no fire
+                                risk</strong></p>
+                            <hr style="margin: 15px 0; opacity: 0.3;">
+                            <h3 style="margin: 0; color: #3182BD;">73.2%</h3>
+                            <p style="margin: 10px 0 0 0;">of lowest-income households have <strong>no fire
+                                risk</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Key Statistics -->
+        <section>
+            <div class="content-card-blue" style="border-radius: 15px;">
+                <h2>Key Statistical Finding</h2>
+                <div class="key-finding" style="margin-top: 30px;">
+                    <h3 style="color: white; margin-bottom: 20px;">Kendall's Tau = 0.1594</h3>
+                    <p style="margin: 0;">Weak but significant positive correlation between household income and fire
+                        risk levels</p>
+                </div>
+                <p style="margin-top: 40px; font-size: 1em; line-height: 1.6;">
+                    This means: <span class="highlight">As income increases, fire risk tends to increase</span><br>
+                    <span style="font-size: 0.9em; color: #666;">Despite the correlation being weak, the trend is consistent and statistically meaningful</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 4: Income Distribution -->
+        <section>
+            <div class="content-card">
+                <h2>Fire Risk Across Income Levels</h2>
+                <p style="font-size: 0.9em; color: #666; margin-bottom: 30px;">Percentage of households in each risk
+                    category</p>
+
+                <table style="width: 100%; font-size: 0.8em; text-align: center;">
+                    <thead>
+                    <tr style="background: #3182BD; color: white;">
+                        <th style="padding: 10px;">Income Quantile</th>
+                        <th style="padding: 10px;">No Risk</th>
+                        <th style="padding: 10px; background: #FED976;">Low Risk</th>
+                        <th style="padding: 10px; background: #FD8D3C; color: white;">Moderate</th>
+                        <th style="padding: 10px; background: #E31A1C; color: white;">High</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td style="padding: 8px; background: #e3f2fd;">Lowest 20%</td>
+                        <td style="padding: 8px;">73.2%</td>
+                        <td style="padding: 8px;">22.1%</td>
+                        <td style="padding: 8px;">3.5%</td>
+                        <td style="padding: 8px;">1.2%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; background: #e3f2fd;">Low 20%</td>
+                        <td style="padding: 8px;">69.3%</td>
+                        <td style="padding: 8px;">27.0%</td>
+                        <td style="padding: 8px;">2.8%</td>
+                        <td style="padding: 8px;">0.9%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; background: #e3f2fd;">Middle 20%</td>
+                        <td style="padding: 8px;">62.6%</td>
+                        <td style="padding: 8px;">32.5%</td>
+                        <td style="padding: 8px;">3.6%</td>
+                        <td style="padding: 8px;">1.3%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; background: #e3f2fd;">High 20%</td>
+                        <td style="padding: 8px;">56.3%</td>
+                        <td style="padding: 8px;">38.3%</td>
+                        <td style="padding: 8px;">3.9%</td>
+                        <td style="padding: 8px;">1.5%</td>
+                    </tr>
+                    <tr style="background: #bbdefb;">
+                        <td style="padding: 8px; background: #f45bb3; font-weight: bold; color: white;">Highest 20%</td>
+                        <td style="padding: 8px; font-weight: bold; background: #f45bb3; color: white;">48.6%</td>
+                        <td style="padding: 8px; font-weight: bold; background: #f45bb3; color: white;">44.8%</td>
+                        <td style="padding: 8px; font-weight: bold; background: #f45bb3; color: white;">5.1%</td>
+                        <td style="padding: 8px; font-weight: bold; background: #f45bb3; color: white;">1.5%</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Slide 5: Interactive Map (Full Screen) -->
+        <section data-background-iframe="https://eas-548-pre-interactive-map.vercel.app" data-background-interactive>
+            <button class="popup-button" id="myButton2"
+                    style="z-index: 9;
+                    pointer-events: auto">View Prototype
+            </button>
+            <div id="mapOverlay" style="
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background: rgba(255,255,255,0.95);
+          padding: 40px 50px;
+          border-radius: 15px;
+          text-align: center;
+          box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+          transition: all 0.5s ease;
+          opacity: 1;
+          z-index: 10;
+          pointer-events: auto;
+        ">
+                <h3 style="margin: 0 0 15px 0; color: #2c3e50; font-size: 1.8em;">Interactive Map</h3>
+                <p style="margin: 0 0 25px 0; font-size: 1em; color: #5a6c7d;">Geovisualize the spatial relationship
+                    between income and fire risk</p>
+                <button id="closeMapBtn" style="
+            background: linear-gradient(135deg, #3182BD 0%, #42a5f5 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 600;
+            pointer-events: auto;
+          ">
+                    START
+                </button>
+            </div>
+        </section>
+
+        <!-- Slide 6: Policy Implications -->
+        <section>
+            <div class="content-card-blue" style="border-radius: 15px;">
+                <h2>Policy Implications</h2>
+                <div style="text-align: left; font-size: 0.95em; line-height: 1.8; margin-top: 30px;">
+                    <h3 style="color: #bd315b; margin-bottom: 20px;">Why This Matters:</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Insurance Markets:</strong> Higher-income areas may face increasing premiums and
+                            coverage challenges
+                        </li>
+                        <li><strong>Disaster Response:</strong> Resource allocation needs to consider this unusual risk
+                            distribution
+                        </li>
+                        <li><strong>Urban Planning:</strong> Building codes and fire prevention in affluent developments
+                        </li>
+                        <li><strong>Climate Adaptation:</strong> Wealthy communities must invest in fire-resilient
+                            infrastructure
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Conclusion -->
+        <section>
+            <div class="content-card-gradient" style="border-radius: 15px">
+                <h2>Conclusion</h2>
+                <div style="margin-top: 30px; padding: 30px; background: rgba(255,255,255,0.2); border-radius: 15px;">
+                    <p style="margin: 0; font-size: 1.1em; line-height: 1.6;">
+                        California's wildfire risk challenges traditional environmental justice narratives.
+                        <strong>Wealth doesn't protect from environmental hazards—it sometimes creates exposure to
+                            them.</strong>
+                    </p>
+                </div>
+                <div style="margin-top: 40px; display: flex; gap: 30px; justify-content: center;">
+                    <div style="text-align: center; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; flex: 1;">
+                        <h3 style="color: white; margin: 0;">0.1594</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.8em;">Kendall's Tau</p>
+                    </div>
+                    <div style="text-align: center; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; flex: 1;">
+                        <h3 style="color: white; margin: 0;">44.8%</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.8em;">Wealthy in Low Risk</p>
+                    </div>
+                    <div style="text-align: center; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; flex: 1;">
+                        <h3 style="color: white; margin: 0;">6.6%</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.8em;">Wealthy in High/Mod Risk</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Questions -->
+        <section>
+          <button class="popup-button" id="myButton3">View Prototype</button>
+            <h1 style="color: #e41a1b">Questions?</h1>
+            <p class="subtitle" style="margin-top: 30px;">Thank you for your attention</p>
+        </section>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+    // 关闭遮罩层的函数
+    function closeOverlay() {
+        const overlay = document.getElementById('mapOverlay');
+        if (overlay) {
+            // 添加缩放和淡出动画
+            overlay.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            overlay.style.opacity = '0';
+            overlay.style.pointerEvents = 'none';
+
+            // 动画结束后移除元素
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 500);
+        }
+    }
+
+    // 当切换到地图页面时，重新显示遮罩层
+    Reveal.on('slidechanged', event => {
+        const overlay = document.getElementById('mapOverlay');
+        if (overlay && event.currentSlide.querySelector('#mapOverlay')) {
+            overlay.style.display = 'block';
+            overlay.style.opacity = '1';
+            overlay.style.transform = 'translate(-50%, -50%) scale(1)';
+            overlay.style.pointerEvents = 'auto';
+        }
+    });
+
+    // 页面加载后绑定按钮事件
+    document.addEventListener('DOMContentLoaded', function () {
+        const closeBtn = document.getElementById('closeMapBtn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeOverlay);
+            closeBtn.addEventListener('mouseenter', function () {
+                this.style.transform = 'scale(1.05)';
+            });
+            closeBtn.addEventListener('mouseleave', function () {
+                this.style.transform = 'scale(1)';
+            });
+        }
+    });
+
+    Reveal.initialize({
+        hash: true,
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        width: 1920,
+        height: 1080,
+        margin: 0.02,
+        minScale: 0.2,
+        maxScale: 2.0,
+        controls: true,
+        progress: true,
+        center: false,
+        slideNumber: 'c/t',
+        keyboard: true,
+        overview: true,
+        touch: true,
+        loop: false,
+        rtl: false,
+        fragments: true,
+        help: true,
+        showNotes: false,
+        autoSlide: 0,
+        mouseWheel: false,
+        previewLinks: false,
+        viewDistance: 3,
+        mobileViewDistance: 2
+    });
+
+    const popup = new PopupCard('#myButton', {
+        cardContent: `
+        <img src = "./lib/Infographic.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
+      `
+    });
+    const popup2 = new PopupCard('#myButton2', {
+        cardContent: `
+        <img src = "./lib/Infographic.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
+      `
+    });
+    const popup3 = new PopupCard('#myButton3', {
+        cardContent: `
+        <img src = "./lib/Infographic.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
+      `
+    });
+</script>
+</body>
+</html>
