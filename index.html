@@ -172,8 +172,36 @@
             <p style="margin-top: 50px; font-size: 0.8em; color: #666;">Jiayuan Jiang</p>
         </section>
 
-        <!-- Slide 2: Introduction -->
+        <!-- Slide 2: Course Focus Disclaimer -->
         <section>
+            <div class="content-card" style="border-left: 5px solid #f39c12; border-top: 5px solid #f39c12">
+                <h2>Before Start</h2>
+                <div style="margin-top: 30px; padding: 25px; background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-radius: 12px; border-left: 4px solid #f39c12;">
+                    <p style="margin: 0; font-size: 1.1em; line-height: 1.7; color: #856404;">
+                        <strong></strong>The content concentrates on <span class="highlight"
+                                                                                              style="color: #d68910;">Geovisualization</span>,
+                        so the statistical analysis presented may not be that rigorous and precise.
+                    </p>
+                </div>
+                <div style="margin-top: 35px; text-align: left; font-size: 0.95em; line-height: 1.8;">
+                    <p style="margin-bottom: 15px;">
+                        <strong>My primary focus is</strong>
+                    </p>
+                    <ul style="margin-left: 20px; color: #5a6c7d;">
+                        <li>Geovisualization techniques and interactive mapping</li>
+                        <li>Visual communication of geographic patterns</li>
+                        <li>Effective data presentation through maps and charts</li>
+                    </ul>
+                </div>
+                <p class="subtitle" style="margin-top: 30px; font-size: 0.85em;">
+                    The analysis serves primarily to support the visualization narrative
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 3: Introduction -->
+        <section>
+            <button class="popup-button" id="myButton4">View Prototype</button>
             <div class="content-card">
                 <h2>The Paradox</h2>
                 <div class="two-column" style="margin-top: 30px;">
@@ -203,13 +231,13 @@
             </div>
         </section>
 
-        <!-- Slide 3: Key Statistics -->
+        <!-- Slide 4: Key Statistics -->
         <section>
             <div class="content-card-blue" style="border-radius: 15px;">
                 <h2>Key Statistical Finding</h2>
                 <div class="key-finding" style="margin-top: 30px;">
                     <h3 style="color: white; margin-bottom: 20px;">Kendall's Tau = 0.1594</h3>
-                    <p style="margin: 0;">Weak but significant positive correlation between household income and fire
+                    <p style="margin: 0;">Weak positive correlation between household income and fire
                         risk levels</p>
                 </div>
                 <p style="margin-top: 40px; font-size: 1em; line-height: 1.6;">
@@ -219,7 +247,7 @@
             </div>
         </section>
 
-        <!-- Slide 4: Income Distribution -->
+        <!-- Slide 5: Income Distribution -->
         <section>
             <div class="content-card">
                 <h2>Fire Risk Across Income Levels</h2>
@@ -277,7 +305,7 @@
             </div>
         </section>
 
-        <!-- Slide 5: Interactive Map (Full Screen) -->
+        <!-- Slide 6: Interactive Map (Full Screen) -->
         <section data-background-iframe="https://eas-548-pre-interactive-map.vercel.app" data-background-interactive>
             <button class="popup-button" id="myButton2"
                     style="z-index: 9;
@@ -318,7 +346,7 @@
             </div>
         </section>
 
-        <!-- Slide 6: Policy Implications -->
+        <!-- Slide 7: Policy Implications -->
         <section>
             <div class="content-card-blue" style="border-radius: 15px;">
                 <h2>Policy Implications</h2>
@@ -341,7 +369,7 @@
             </div>
         </section>
 
-        <!-- Slide 7: Conclusion -->
+        <!-- Slide 8: Conclusion -->
         <section>
             <div class="content-card-gradient" style="border-radius: 15px">
                 <h2>Conclusion</h2>
@@ -369,13 +397,17 @@
             </div>
         </section>
 
-        <!-- Slide 8: Questions -->
+        <!-- Slide 9: Questions -->
         <section>
-          <button class="popup-button" id="myButton3">View Prototype</button>
+            <button class="popup-button" id="myButton3">View Prototype</button>
             <h1 style="color: #e41a1b">Questions?</h1>
             <p class="subtitle" style="margin-top: 30px; font-size: 40px">Thank you for your attention</p>
-            <a href = "https://eas-548-pre-interactive-map.vercel.app" class="subtitle" style="margin-top: 30px; margin-bottom: 0; font-size: 30px">Map deployed at https://eas-548-pre-interactive-map.vercel.app</a>
-            <a href = "https://jiayuan-jiang.github.io/EAS548_Pre_Slides" class="subtitle" style="padding-top: 5px; margin-top: 0; font-size: 30px">Slides deployed at https://jiayuan-jiang.github.io/EAS548_Pre_Slides</a>
+            <a href="https://eas-548-pre-interactive-map.vercel.app" class="subtitle"
+               style="margin-top: 30px; margin-bottom: 0; font-size: 30px">Map deployed at
+                https://eas-548-pre-interactive-map.vercel.app</a>
+            <a href="https://jiayuan-jiang.github.io/EAS548_Pre_Slides" class="subtitle"
+               style="padding-top: 5px; margin-top: 0; font-size: 30px">Slides deployed at
+                https://jiayuan-jiang.github.io/EAS548_Pre_Slides</a>
         </section>
 
     </div>
@@ -463,6 +495,12 @@
       `
     });
     const popup3 = new PopupCard('#myButton3', {
+        cardContent: `
+        <img src = "./lib/Infographic.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
+      `
+    });
+
+    const popup4 = new PopupCard('#myButton4', {
         cardContent: `
         <img src = "./lib/Infographic.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
       `
