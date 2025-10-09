@@ -179,7 +179,7 @@
                 <div style="margin-top: 30px; padding: 25px; background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-radius: 12px; border-left: 4px solid #f39c12;">
                     <p style="margin: 0; font-size: 1.1em; line-height: 1.7; color: #856404;">
                         <strong></strong>The content concentrates on <span class="highlight"
-                                                                                              style="color: #d68910;">Geovisualization</span>,
+                                                                           style="color: #d68910;">Geovisualization</span>,
                         so the statistical analysis presented may not be that rigorous and precise.
                     </p>
                 </div>
@@ -199,53 +199,128 @@
             </div>
         </section>
 
-        <!-- Slide 3: Introduction -->
+        <!-- Slide 3: Context -->
         <section>
             <button class="popup-button" id="myButton4">View Prototype</button>
-            <div class="content-card">
+            <div class="content-card" style="max-width: 1200px">
                 <h2>Context</h2>
                 <div class="two-column" style="margin-top: 30px;">
                     <div>
-                        <p style="font-size: 1.1em; line-height: 1.6;">
-                            Unlike most environmental hazards, wildfire risk in California shows a <span
-                                class="highlight">reverse pattern</span>:
+                        <p style="font-size: 1.2em; line-height: 1.2; margin-bottom: 30px;">
+                            This geovisualization aims to <span class="highlight">reveal the spatial relationship</span>
+                            between household income and wildfire risk in California.
                         </p>
-                        <ul style="margin-top: 30px; font-size: 1em;">
-                            <li>Higher-income households live in higher-risk areas</li>
-                            <li>Wealthier residents seek scenic, remote locations</li>
-                            <li>Fire risk becomes an "amenity hazard"</li>
-                        </ul>
+                        <p style="font-size: 1.05em; line-height: 1.1; color: #5a6c7d;">
+                            By mapping census income data alongside fire hazard severity zones, we can explore how
+                            wealth and environmental risk are distributed across the state.
+                        </p>
+                        <p style="margin-top: 30px; font-size: 1.05em; line-height: 1; color: #5a6c7d;">
+                            Does higher income correlate with greater or lesser fire risk exposure?
+                        </p>
                     </div>
                     <div>
                         <div class="stat-box">
-                            <h3 style="margin: 0; color: #3182BD;">48.6%</h3>
-                            <p style="margin: 10px 0 0 0;">of highest-income households have <strong>no fire
-                                risk</strong></p>
+                            <h3 style="margin: 0 0 15px 0; color: #2c3e50;">The Situation:</h3>
+                            <p style="margin: 10px 0; font-size: 1.05em;">
+                                <strong>51.4%</strong> of highest-income households live in areas with <span
+                                    style="color: #FD8D3C; font-weight: bold;">some fire risk</span>
+                            </p>
                             <hr style="margin: 15px 0; opacity: 0.3;">
-                            <h3 style="margin: 0; color: #3182BD;">73.2%</h3>
-                            <p style="margin: 10px 0 0 0;">of lowest-income households have <strong>no fire
-                                risk</strong></p>
+                            <p style="margin: 10px 0; font-size: 1.05em;">
+                                Only <strong>26.8%</strong> of lowest-income households face fire risk
+                            </p>
+                            <p style="margin-top: 15px; font-size: 0.9em; color: #666; font-style: italic;">
+                                Wealth doesn't protect—it creates exposure
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 4: Key Statistics -->
+        <!-- Slide 4: Data Layers -->
         <section>
-            <div class="content-card-blue" style="border-radius: 15px;">
-                <h2>Key Statistical Finding</h2>
-                <div class="key-finding" style="margin-top: 30px;">
-                    <h3 style="color: white; margin-bottom: 20px;">Kendall's Tau = 0.1594</h3>
-                    <p style="margin: 0;">Weak positive correlation between household income and fire
-                        risk levels</p>
+            <div class="content-card" style="max-width: 2000px;">
+                <h2 style="margin-bottom: 0px; padding-top: 0; padding-bottom: 0px">Data Source</h2>
+                <p style="font-size: 0.9em; color: #666; margin-bottom: 20px; line-height: 1.1; margin-top: 10px">Two
+                    primary geospatial datasets used in
+                    this visualization</p>
+
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    <!-- Fire Risk Layer -->
+                    <div style="display: flex; align-items: start; gap: 30px; padding: 25px; background: #fff3f3; border-radius: 12px; border-left: 5px solid #E31A1C;">
+                        <div style="flex: 1; text-align: left;">
+                            <h3 style="margin: 0 0 5px 0; color: #E31A1C; display: flex; align-items: center; gap: 15px;">
+                                <span>Fire Risk Layer</span>
+                                <button class="layer-preview-btn" id="fireLayerBtn" style="
+                            background: linear-gradient(135deg, #E31A1C 0%, #FD8D3C 100%);
+                            color: white;
+                            border: none;
+                            padding: 8px 20px;
+                            border-radius: 20px;
+                            font-size: 0.75em;
+                            cursor: pointer;
+                            font-weight: 600;
+                            transition: transform 0.2s;
+                        ">View Layer Preview
+                                </button>
+                            </h3>
+                            <p style="font-size: 0.95em; line-height: 1.1; color: #5a6c7d; margin-bottom: 5px; margin-top: 5px">
+                                <strong>Source:</strong> Fire Hazard Severity Zones (FHSZ) in State Responsibility Area
+                                (SRA), submitted on September 29, 2023.
+                            </p>
+                            <p style="font-size: 0.9em; line-height: 1.1; color: #5a6c7d; margin-top: 5px; ">
+                                <strong>Processing:</strong> Clipped by administrative boundaries (block groups). Each
+                                block group is assigned the <span style="color: #E31A1C; font-weight: bold;">highest fire risk level</span>
+                                within its boundary.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Census Income Layer -->
+                    <div style="display: flex; align-items: start; gap: 30px; padding: 25px; background: #f0f7ff; border-radius: 12px; border-left: 5px solid #3182BD;">
+                        <div style="flex: 1; text-align: left;">
+                            <h3 style="margin: 0 0 5px 0; color: #3182BD; display: flex; align-items: center; gap: 15px;">
+                                <span>Census Income Layer</span>
+                                <button class="layer-preview-btn" id="censusLayerBtn" style="
+                            background: linear-gradient(135deg, #3182BD 0%, #42a5f5 100%);
+                            color: white;
+                            border: none;
+                            padding: 8px 20px;
+                            border-radius: 20px;
+                            font-size: 0.75em;
+                            cursor: pointer;
+                            font-weight: 600;
+                            transition: transform 0.2s;
+                        ">View Layer Preview
+                                </button>
+                            </h3>
+                            <p style="font-size: 0.95em; line-height: 1.1; color: #5a6c7d; margin-bottom: 5px; margin-top: 5px">
+                                <strong>Source:</strong> U.S. Census Bureau, American Community Survey (ACS) 2022.
+                            </p>
+                            <p style="font-size: 0.9em; line-height: 1.1; color: #5a6c7d; margin-top: 5px;">
+                                <strong>Variable:</strong> Median household income by census block group, classified
+                                into <span style="color: #3182BD; font-weight: bold;">five quantiles</span> (quintiles)
+                                for California.
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <p style="margin-top: 40px; font-size: 1em; line-height: 1.6;">
-                    This means: <span class="highlight">As income increases, fire risk tends to increase</span><br>
-                    <span style="font-size: 0.9em; color: #666;">Despite the correlation being weak, the trend is consistent and statistically meaningful</span>
-                </p>
+
+                <div style="margin-top: 20px; padding: 10px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #95a5a6;">
+                    <p style="margin: 0; font-size: 0.85em; color: #5a6c7d; line-height: 1.6; text-align: left;">
+                        <strong>Note:</strong> Both layers are spatially joined at the census block group level to
+                        enable correlation analysis between income and fire risk.
+                    </p>
+                </div>
             </div>
         </section>
+
+        <style>
+            .layer-preview-btn:hover {
+                transform: scale(1.05);
+            }
+        </style>
 
         <!-- Slide 5: Income Distribution -->
         <section>
@@ -302,6 +377,60 @@
                     </tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+
+        <!-- Slide 5: Key Statistics -->
+        <section>
+            <div class="content-card-blue" style="border-radius: 15px;">
+                <h2 style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+                    Key Statistical Finding
+                </h2>
+
+                <div style="display: flex; justify-content: center; align-items: center; margin-top: 30px; gap: 30px;">
+                    <div class="key-finding" style="margin: 0;">
+                        <h3 style="color: white; margin-bottom: 20px;">Kendall's Tau = 0.1594</h3>
+                        <p style="margin: 0;">Weak positive correlation between household income and fire risk
+                            levels</p>
+                    </div>
+                    <button class="layer-preview-btn" id="scatterBtn" style="
+        background: linear-gradient(135deg, #3182BD 0%, #42a5f5 100%);
+        color: white;
+        border: none;
+        padding: 20px 20px;
+        border-radius: 20px;
+        font-size: 0.75em;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.2s;
+    ">View Scatter Plot
+                    </button>
+                </div>
+
+                <div style="margin-top: 40px; text-align: left; padding: 0 40px;">
+                    <p style="font-size: 1.05em; line-height: 1.8; margin-bottom: 20px;">
+                        <strong>What this means:</strong> <span class="highlight">As income increases, fire risk tends to increase</span>
+                    </p>
+
+                    <div style="background: white; padding: 25px; border-radius: 12px; border-left: 5px solid #3182BD;">
+                        <h4 style="margin: 0 0 15px 0; color: #2c3e50; font-size: 1.1em;">Interpretation:</h4>
+                        <ul style="margin: 0; padding-left: 25px; line-height: 1.4; color: #5a6c7d;">
+                            <li>The correlation is <strong>statistically significant</strong> but relatively weak</li>
+                            <li>Higher-income households show a <strong>consistent tendency</strong> toward higher fire
+                                risk exposure
+                            </li>
+                            <li>This contradicts typical environmental justice patterns where vulnerable populations
+                                face greater hazards
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-top: 25px; font-size: 0.9em; color: #666; font-style: italic; text-align: center;">
+                        The scatter plot reveals the underlying relationship between income and fire risk at the block
+                        group level
+                    </p>
+                </div>
             </div>
         </section>
 
@@ -505,6 +634,26 @@
         <img src = "./lib/Infographic.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
       `
     });
+
+    const popup_fire = new PopupCard('#fireLayerBtn', {
+        cardContent: `
+        <img src = "./src/fire_layer.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
+      `
+    });
+
+    const popup_census = new PopupCard('#censusLayerBtn', {
+        cardContent: `
+        <img src = "./src/census_layer.png" style="width: 100%; max-width: 600px; display: block; margin: auto">
+      `
+    });
+
+    const popup_relation = new PopupCard('#scatterBtn', {
+        cardContent: `
+        <img src = "./src/relationship.png" style="width: 90%; max-width: 1000px; display: block; margin: auto">
+      `
+    });
+
+
 </script>
 </body>
 </html>
